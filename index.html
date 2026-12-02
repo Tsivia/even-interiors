@@ -484,19 +484,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .proj{grid-column:1/-1!important;margin-top:0!important}
   .p4,.p5{grid-column:1/-1!important}
   .band__row{font-size:56px}
-  .process__pin{height:auto!important}
-  .process__stage{position:relative;height:auto;padding-block:var(--sy)}
-  .process__top{position:static;margin:0 var(--m) 48px}
-  .pdots{display:none}
-  .ptrack{flex-direction:column;transform:none!important;height:auto;gap:96px}
-  .pslide{flex:none;height:auto;display:grid;gap:24px;padding-inline:var(--m)}
-  .pslide--intro{padding:0 var(--m)}
-  .pslide--intro .h2{font-size:clamp(40px,11vw,64px)}
-  .pslide--intro .h2>span{white-space:normal}
-  .pslide__img{position:relative;left:auto;top:auto;translate:none;width:100%}
-  .pslide__sm{display:none}
-  .pslide__word{position:relative;top:auto;left:auto;translate:none;font-size:64px;text-align:right;order:-1;transform:none!important}
-  .pslide__txt{position:static;width:auto}
   .contact__head .h2{font-size:clamp(44px,12vw,72px)}
   .form{grid-template-columns:1fr;row-gap:16px}
   .form .btn{justify-content:space-between;margin-top:8px}
@@ -507,6 +494,85 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .footer__word{margin-top:56px}
   .footer__legal{grid-template-columns:1fr;justify-items:start;gap:10px;padding-block:20px 28px}
   .footer__legal>span:last-child{justify-self:start}
+}
+/* =========================================================
+   מובייל: הכל במרכז, טקסטים גדולים יותר, בלי קווי גריד
+   ========================================================= */
+@media (max-width:760px){
+  :root{--t-body:17px}
+  .guides::before{display:none}
+  .label:not(.en){font-size:14.5px}
+  .mmenu nav{justify-items:center}
+  .mmenu nav a{justify-content:center}
+  .mmenu__foot{justify-items:center;text-align:center}
+  /* הירו */
+  .room{left:var(--m);right:var(--m);width:auto;justify-items:center;text-align:center}
+  .room p{margin-inline:auto}
+  /* 01: משפט הפתיחה גדול ובמרכז, התמונות בתוך השורות */
+  .row-top{flex-direction:column;justify-content:center;gap:8px;text-align:center}
+  .statement{font-size:11.4vw;line-height:1.14;width:auto;text-align:center;padding-inline:var(--m)}
+  .statement>span{display:inline;white-space:normal}
+  .expand__cap{align-items:center;text-align:center}
+  .expand__cap .h2{text-align:center}
+  .studio__body{padding-block:calc(var(--sy) * .9) var(--sy)}
+  .studio__text{justify-items:center;text-align:center}
+  .studio__text p{margin-inline:auto}
+  /* המספרים: אחד מתחת לשני, ענקיים ובמרכז */
+  .stats{row-gap:84px;margin-top:104px}
+  .stat{grid-template-columns:1fr;grid-template-areas:none;justify-items:center;text-align:center;row-gap:14px}
+  .stat .label,.stat__n,.stat p{grid-area:auto;align-self:auto}
+  .stat__n{justify-self:center;font-size:38vw;line-height:.8}
+  .stat p{font-size:17px;max-width:22ch;margin-inline:auto}
+  /* 02 */
+  .about__head,.about__body{justify-items:center;text-align:center}
+  .about__head .h3{text-align:center}
+  .about__body p{margin-inline:auto;font-size:17px}
+  /* 03 */
+  .work__head .display{text-align:center}
+  .work__head .display>span+span{padding-right:0}
+  .work__intro{text-align:center}
+  .work__intro p{margin-inline:auto;margin-top:28px}
+  .bignum{display:none}
+  .proj__cap{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:8px}
+  .proj__cap .h3{text-align:center;font-size:34px}
+  .proj__no{grid-row:auto;line-height:1}
+  .proj__cap p,.proj__meta{grid-column:auto}
+  .proj__cap p{margin-inline:auto;font-size:16.5px}
+  .band{padding-block:calc(var(--sy) * .4)}
+  .band__row{font-size:25vw}
+  /* 04: גלילה צידית גם בטלפון. מילה ענקית חוצה את התמונה, והטקסט למטה במרכז */
+  .process__top{inset:84px var(--m) auto;justify-content:center;gap:22px}
+  .process__top>span:last-child{display:none}
+  .pslide--intro{padding-inline:var(--m);justify-items:center;text-align:center;gap:28px}
+  .pslide--intro .h2{font-size:clamp(42px,11.6vw,64px);text-align:center}
+  .pslide--intro .h2>span{white-space:normal}
+  .pslide--intro .h2>span+span{padding-right:0}
+  .pslide--intro p{margin-inline:auto}
+  .pslide__img{top:46%;width:min(74vw,40svh)}
+  .pslide__sm{display:none}
+  .pslide__word{top:calc(46% - min(74vw,40svh) * .625 + 4px);font-size:21vw}
+  .pslide .pslide__txt,.pslide:nth-child(even) .pslide__txt{left:var(--m);right:var(--m);top:calc(46% + min(74vw,40svh) * .625 + 26px);bottom:auto;width:auto;justify-items:center;text-align:center;gap:10px}
+  .pslide__txt .h3{display:none}
+  .pslide__n{justify-content:center;gap:14px}
+  .pslide__txt p{font-size:16.5px;margin-inline:auto;max-width:32ch}
+  /* 06 */
+  .contact__head{text-align:center}
+  .contact__head .h2{text-align:center}
+  .contact__head .h2>span+span{padding-right:0}
+  .contact__head p{margin-inline:auto}
+  .form label{justify-items:center}
+  .form label span{padding-inline:0}
+  .form input,.form select{text-align:center;text-align-last:center}
+  .form .btn{justify-content:center}
+  .form__ok{text-align:center}
+  /* פוטר: עמודה אחת במרכז */
+  .footer__row{text-align:center;row-gap:30px}
+  .footer__row div,.footer__row div:first-child,.footer__row div:nth-child(3){grid-column:1/-1;justify-items:center}
+  .footer__row div>*{justify-self:center}
+  .footer__row div:nth-child(3){order:0}
+  .footer__word{font-size:37vw;margin-top:64px}
+  .footer__legal{justify-items:center;text-align:center}
+  .footer__legal>span:last-child{justify-self:center}
 }
 @media (min-width:761px){.about__stage{display:contents}}
 @media (prefers-reduced-motion:reduce){
@@ -955,7 +1021,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   /* ---------- 04: גלילה אופקית ---------- */
   const ppin = $('#ppin'), ptrack = $('#ptrack'), pslides = $$('.pslide[data-step]'), pdots = $$('#pdots b');
   const sizeProcess = () => {
-    if (mobile()) { ppin.style.height = ''; return; }
     const dist = ptrack.scrollWidth - innerWidth;
     ppin.style.height = (innerHeight + dist) + 'px';
     ppin.dataset.dist = dist;
@@ -1035,7 +1100,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     const er = expand.getBoundingClientRect();
     const ep = clamp(-er.top / (er.height - H));
     const ev = ease(clamp(ep / .6));
-    const ix = 30 * (1 - ev), iy = 22 * (1 - ev);
+    const ix = (mobile() ? 12 : 30) * (1 - ev), iy = (mobile() ? 15 : 22) * (1 - ev);
     eFrame.style.clipPath = 'inset(' + iy + '% ' + ix + '% ' + iy + '% ' + ix + '% round ' + (4 * (1 - ev)) + 'px)';
     eImg.style.transform = 'scale(' + (1.3 - .3 * ev) + ')';
     eCap.style.opacity = clamp((ep - .55) / .15);
@@ -1071,7 +1136,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     });
 
     /* --- 04: מסלול אופקי שזז ימינה, מילה ענקית שחוצה את התמונה --- */
-    if (!mobile()) {
+    {
       const pr = ppin.getBoundingClientRect(), dist = +ppin.dataset.dist || 0;
       const pp = clamp(-pr.top / (pr.height - H));
       ptrack.style.transform = 'translate3d(' + (pp * dist) + 'px,0,0)';
