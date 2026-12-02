@@ -48,7 +48,7 @@
   --sy:clamp(96px,11.1vw,160px);
   --gap:24px;
   --r:clamp(10px,1.2vw,16px);      /* פינות הפרקים: עדינות */
-  --rad:4px;                        /* כפתורים, שדות וחלונות תמונה: מלבן רך, שפה אדריכלית אחת */
+  --rad:999px;                        /* כפתורים, שדות ותמונות קטנות בתוך טקסט: עגולים לגמרי */
   --ease:cubic-bezier(.22,1,.36,1);
   --ease-io:cubic-bezier(.76,0,.24,1);
 }
@@ -103,23 +103,26 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* =========================================================
    כפתור החתימה: מתמלא בצבע, בלי תנועה
    ========================================================= */
-.btn{--bg:var(--ink);--fg:var(--bone);display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 30px;background:var(--bg);color:var(--fg);border:1px solid var(--bg);border-radius:var(--rad);font:var(--w-body) 15px/1 var(--body);white-space:nowrap;cursor:pointer;transition:background-color .5s var(--ease),border-color .5s var(--ease),color .5s var(--ease)}
+.btn{--bg:var(--ink);--fg:var(--bone);display:inline-flex;align-items:center;gap:14px;height:50px;padding:5px 24px 5px 5px;background:var(--bg);color:var(--fg);border:1px solid var(--bg);border-radius:999px;font:var(--w-body) 14.5px/1 var(--body);white-space:nowrap;cursor:pointer;transition:background-color .5s var(--ease),border-color .5s var(--ease),color .5s var(--ease)}
 .btn:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
-/* החץ: קו דק בצבע הטקסט, בלי קופסה. במעבר עכבר הוא נע קלות לכיוונו */
-.btn i{order:2;display:block;flex:none;line-height:0;transition:transform .6s var(--ease)}
+.btn i{order:2;display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--fg);color:var(--bg);transition:background-color .5s var(--ease),color .5s var(--ease)}
 .btn i svg{width:12px;height:12px}
-.btn:hover i{transform:translate(-3px,-3px)}
 /* קישור טקסט עדין: קו שנאסף ונפרש מחדש במעבר עכבר */
 .link{position:relative;display:inline-flex;align-items:center;gap:10px;padding-block:10px;font:var(--w-body) 15px/1 var(--body);white-space:nowrap}
 .link::after{content:"";position:absolute;inset:auto 0 4px;height:1px;background:currentColor;opacity:.5;transform-origin:right;transition:transform .8s var(--ease)}
 .link:hover::after{animation:relink .9s var(--ease)}
 @keyframes relink{0%{transform:scaleX(1);transform-origin:left}45%{transform:scaleX(0);transform-origin:left}46%{transform:scaleX(0);transform-origin:right}100%{transform:scaleX(1);transform-origin:right}}
 .link svg{width:11px;height:11px}
+.btn:hover i{background:var(--bg);color:var(--fg)}
 .btn--light{--bg:var(--bone);--fg:var(--ink)}
 .btn--ghost{--bg:transparent;--fg:var(--ink);border-color:rgba(33,27,23,.35);color:var(--ink)}
 .btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.btn--ghost i{background:var(--ink);color:var(--bone)}
+.btn--ghost:hover i{background:var(--bone);color:var(--ink)}
 .btn--ghost-l{--bg:transparent;--fg:var(--on-dark);border-color:rgba(241,235,226,.4);color:var(--on-dark)}
 .btn--ghost-l:hover{background:var(--on-dark);border-color:var(--on-dark);color:var(--ink)}
+.btn--ghost-l i{background:var(--on-dark);color:var(--ink)}
+.btn--ghost-l:hover i{background:var(--ink);color:var(--on-dark)}
 
 /* סמן מותאם */
 .cursor{position:fixed;left:0;top:0;z-index:95;opacity:0;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--amber);transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),background .4s,opacity .4s;display:grid;place-items:center;font:var(--w-body) 11px/1 var(--body);letter-spacing:.2em;color:transparent;text-transform:uppercase}
@@ -217,7 +220,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .statement>span:nth-child(4){padding-left:1.9em}
 .statement .w{display:inline-block;opacity:.12;transform:translateY(.12em);transition:opacity .7s var(--ease),transform .9s var(--ease)}
 .statement .w.lit{opacity:1;transform:none}
-.pill{display:inline-block;vertical-align:-.04em;height:.78em;width:0;border-radius:3px;overflow:hidden;margin-inline:.08em;position:relative}
+.pill{display:inline-block;vertical-align:-.04em;height:.78em;width:0;border-radius:999px;overflow:hidden;margin-inline:.08em;position:relative}
 .pill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.4)}
 
 .expand{position:relative;height:220vh}
@@ -300,7 +303,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .band{position:relative;z-index:3;background:var(--espresso);overflow:hidden;padding-block:calc(var(--sy) * .5);white-space:nowrap}
 .band__row{display:inline-flex;font:300 clamp(64px,9vw,150px)/1 var(--display);color:rgba(241,235,226,.13);will-change:transform}
 .band__row span{padding-inline:.4em}
-.band__row i{display:inline-block;flex:none;align-self:center;width:1.3em;height:.56em;border-radius:3px;overflow:hidden;opacity:.62}
+.band__row i{display:inline-block;flex:none;align-self:center;width:1.3em;height:.56em;border-radius:999px;overflow:hidden;opacity:.62}
 .band__row i img{width:100%;height:100%;object-fit:cover}
 
 /* =========================================================
