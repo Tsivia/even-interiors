@@ -47,6 +47,7 @@
   --m:max(clamp(20px,4.45vw,64px),calc((100vw - 1720px)/2));
   --sy:clamp(96px,11.1vw,160px);
   --gap:24px;
+  --r:clamp(22px,3.2vw,52px);
   --ease:cubic-bezier(.22,1,.36,1);
   --ease-io:cubic-bezier(.76,0,.24,1);
 }
@@ -54,7 +55,7 @@
 html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--bone);color:var(--ink-2);font:var(--w-body) var(--t-body)/1.75 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--espresso);color:var(--ink-2);font:var(--w-body) var(--t-body)/1.75 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg,canvas{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
@@ -158,7 +159,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* =========================================================
    HERO
    ========================================================= */
-.film{position:relative;height:1060vh;background:var(--espresso)}
+.film{position:relative;z-index:1;height:1160vh;background:var(--espresso)}
 .film__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .film__canvas,.film__poster{position:absolute;inset:0;width:100%;height:100%}
 .film__poster{object-fit:cover}
@@ -196,16 +197,15 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .finale__cta .link{color:var(--on-dark)}
 
 /* =========================================================
-   הרצף הבהיר: הסטודיו והמעצבת על רקע אחד רציף, בלי תפרים.
-   הוא עולה מעל סוף הסרט כערפל בהיר, ונבלע בחושך של הפרויקטים.
+   גיליונות: כל פרק מונח על הקודם בפינות מעוגלות, כמו דוגמאות חומר על שולחן.
+   הפרק שמתחת נשאר במקומו, נסוג מעט ומחשיך. קצוות נקיים, בלי ערפל ובלי פסים.
    ========================================================= */
-.light{position:relative;z-index:2;margin-top:-50vh;background:linear-gradient(to bottom,rgba(239,233,224,0),rgba(239,233,224,.85) 32vh,var(--bone) 50vh)}
-.light__pad{height:50vh;pointer-events:none}
-.light__tex{position:absolute;inset:30vh 0 0;z-index:-1;pointer-events:none;background:url("img/tex-plaster.webp") 0 0/720px;mix-blend-mode:multiply;opacity:.5;
-  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 40vh,#000 calc(100% - 60vh),transparent);mask-image:linear-gradient(to bottom,transparent,#000 40vh,#000 calc(100% - 60vh),transparent)}
-.light{isolation:isolate;pointer-events:none}
-.light>*{pointer-events:auto}
-.light>.light__pad,.light>.light__tex{pointer-events:none}
+.sheet{position:relative;border-radius:var(--r) var(--r) 0 0;box-shadow:0 -20px 60px rgba(16,12,9,.16)}
+.veil{position:absolute;inset:0;z-index:30;pointer-events:none;background:#0E0B09;opacity:0}
+.light{position:sticky;top:0;z-index:2;margin-top:-100vh;background:var(--bone);isolation:isolate;transform-origin:50% calc(100% - 50vh)}
+.light>.veil{inset:auto 0 0;height:125vh}
+.paper{z-index:2;margin-top:-100vh;background:var(--bone);isolation:isolate}
+.light::before,.paper::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:url("img/tex-plaster.webp") 0 0/720px;mix-blend-mode:multiply;opacity:.5}
 
 /* =========================================================
    01 · הסטודיו
@@ -223,9 +223,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .pill{display:inline-block;vertical-align:-.04em;height:.78em;width:0;border-radius:999px;overflow:hidden;margin-inline:.08em;position:relative}
 .pill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.4)}
 
-.expand{position:relative;height:250vh}
-.expand__fade{position:absolute;inset:auto 0 0;height:80%;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(239,233,224,0),rgba(239,233,224,.7) 45%,var(--bone) 80%)}
-.expand__fade::after{content:"";position:absolute;inset:0;background:url("img/tex-plaster.webp") 0 0/720px;mix-blend-mode:multiply;opacity:.5;-webkit-mask-image:linear-gradient(to bottom,transparent 40%,#000 85%);mask-image:linear-gradient(to bottom,transparent 40%,#000 85%)}
+.expand{position:relative;height:320vh}
 .expand__stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
 .expand__frame{position:relative;width:100%;height:100%;overflow:hidden;clip-path:inset(22% 30% 22% 30% round 4px);will-change:clip-path}
 .expand__frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.3);will-change:transform}
@@ -254,22 +252,22 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* =========================================================
    02 · המעצבת
    ========================================================= */
-/* נקי: קשת ודמות בצד אחד, ארבעה פריטי טקסט בצד השני. התחתית נבלעת בחושך של האזור הבא */
-.about{--ax:32%;--aw:clamp(320px,30vw,520px);position:relative;height:max(126vh,1000px);overflow:hidden;background:linear-gradient(to bottom,rgba(229,219,205,0),rgba(229,219,205,.8) 45%)}
-.about__arch{position:absolute;left:var(--ax);bottom:0;width:var(--aw);height:78%;margin-left:calc(var(--aw) / -2);border-radius:999px 999px 0 0;background:linear-gradient(to bottom,#cdbba4,#b9a387);clip-path:circle(0);will-change:clip-path}
-.about__portrait{position:absolute;left:var(--ax);bottom:0;translate:-50% 0;height:88%;z-index:2;opacity:0;transform:translateY(14%);will-change:transform,opacity}
+/* הדמות בתוך קשת, חוצה את השם הענק. כותרת מימין ופסקה משמאל, באלכסון */
+.about{--aw:clamp(300px,27vw,460px);position:relative;height:max(118vh,880px);overflow:hidden}
+.about__name{position:absolute;inset:15% 0 auto;z-index:0;display:flex;justify-content:center;gap:.2em;font:300 clamp(150px,26vw,460px)/.8 var(--display);letter-spacing:-.035em;color:#D3C4AF;white-space:nowrap;pointer-events:none;user-select:none;will-change:transform}
+.about__arch{position:absolute;z-index:1;left:50%;bottom:0;width:var(--aw);height:74%;margin-left:calc(var(--aw) / -2);border-radius:999px 999px 0 0;background:linear-gradient(to bottom,#cdbba4,#b9a387);clip-path:circle(0);will-change:clip-path}
+.about__portrait{position:absolute;z-index:2;left:50%;bottom:0;translate:-50% 0;height:86%;opacity:0;transform:translateY(14%);will-change:transform,opacity}
 .about__portrait img{height:100%;width:auto;max-width:none}
-.about__text{position:absolute;z-index:3;right:var(--m);top:38%;translate:0 -50%;width:min(38%,540px);display:grid;gap:28px;justify-items:start}
-.about__text .h2{font-size:clamp(44px,4.6vw,76px);line-height:.95}
-.about__text .h2>span{display:block}
-.about__text p{max-width:42ch}
-.about__dusk{position:absolute;inset:auto 0 0;z-index:4;height:46%;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(26,21,18,0),rgba(26,21,18,.1) 25%,rgba(26,21,18,.48) 52%,rgba(26,21,18,.86) 78%,var(--espresso))}
+.about__head{position:absolute;z-index:3;right:var(--m);top:57%;width:min(30vw,440px);display:grid;gap:22px;justify-items:start}
+.about__head .h3{font-size:clamp(38px,3.9vw,62px);line-height:.98}
+.about__head .h3>span{display:block}
+.about__body{position:absolute;z-index:3;left:var(--m);bottom:11%;width:min(27vw,390px);display:grid;gap:22px;justify-items:start}
+.about__body p{font-size:16.5px}
 
 /* =========================================================
    03 · פרויקטים
    ========================================================= */
-.work{position:relative;background:var(--espresso);padding-block:var(--sy);overflow:clip}
+.work{position:relative;z-index:3;background:var(--espresso);padding-block:var(--sy);overflow:clip}
 .work__tex{position:absolute;inset:0;background:url("img/tex-walnut.webp") center/cover;opacity:.16;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,transparent 70%);mask-image:linear-gradient(to bottom,transparent,#000 22%,transparent 70%)}
 .glow{position:absolute;width:70vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(200,143,90,.16),transparent);pointer-events:none}
 .work__head{position:relative;z-index:2;margin-bottom:-.3em}
@@ -281,12 +279,12 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .work__intro .label{grid-column:12/span 1;justify-self:end;margin-top:40px}
 .gallery{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--sy)}
 .proj{display:grid;gap:20px;align-content:start;cursor:none}
-.proj__img{position:relative;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.6s var(--ease-io)}
+.proj__img{position:relative;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.05s var(--ease)}
 .proj.in .proj__img{clip-path:inset(0 0 0 0)}
-.proj__img img{width:100%;height:115%;object-fit:cover;transform:scale(1.25);transition:transform 1.8s var(--ease-io),scale 1.2s var(--ease),filter 1.2s var(--ease);will-change:transform}
+.proj__img img{width:100%;height:115%;object-fit:cover;transform:scale(1.18);transition:transform 1.4s var(--ease),scale 1.2s var(--ease),filter 1.2s var(--ease);will-change:transform}
 .proj.in .proj__img img{transform:scale(1)}
 .proj:hover .proj__img img{scale:1.06}
-.proj__cap{display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:6px;opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease) .5s,transform 1s var(--ease) .5s}
+.proj__cap{display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:6px;opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) .2s,transform .8s var(--ease) .2s}
 .proj.in .proj__cap{opacity:1;transform:none}
 .proj__no{grid-row:span 2;font:var(--w-body) 12px/2.4 var(--body);letter-spacing:.2em;color:var(--amber-l)}
 .proj__cap .h3{color:var(--on-dark)}
@@ -302,15 +300,16 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .bignum{position:absolute;z-index:0;font:300 clamp(240px,30vw,520px)/.8 var(--display);color:rgba(241,235,226,.035);pointer-events:none;user-select:none}
 
 /* רצועת מילים שזזה לפי מהירות הגלילה */
-.band{position:relative;background:var(--espresso);overflow:hidden;padding-block:calc(var(--sy) * .5);white-space:nowrap}
+.band{position:relative;z-index:3;background:var(--espresso);overflow:hidden;padding-block:calc(var(--sy) * .5);white-space:nowrap}
 .band__row{display:inline-flex;font:300 clamp(64px,9vw,150px)/1 var(--display);color:rgba(241,235,226,.13);will-change:transform}
 .band__row span{padding-inline:.4em}
-.band__row i{font-style:normal;color:var(--amber);opacity:.55;font-size:.3em;align-self:center}
+.band__row i{display:inline-block;flex:none;align-self:center;width:1.3em;height:.56em;border-radius:999px;overflow:hidden;opacity:.62}
+.band__row i img{width:100%;height:100%;object-fit:cover}
 
 /* =========================================================
    04 · תהליך: גלילה אופקית, מילה ענקית שחוצה את התמונה
    ========================================================= */
-.process{position:relative;background:var(--espresso);color:var(--on-dark-2)}
+.process{position:relative;z-index:3;background:var(--espresso);color:var(--on-dark-2)}
 .process__pin{position:relative}
 .process__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .process__tex{position:absolute;inset:0;background:url("img/tex-walnut.webp") center/cover;opacity:.12;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
@@ -343,11 +342,11 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* =========================================================
    05 · המלצות
    ========================================================= */
-.voices{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--on-dark);background:var(--espresso)}
+.voices{position:sticky;top:0;z-index:4;margin-top:-100vh;transform-origin:50% calc(100% - 50vh);height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--on-dark);background:var(--espresso)}
 .voices__bg{position:absolute;inset:0}
 .voices__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity 1.6s var(--ease),transform 9s linear}
 .voices__bg img.on{opacity:1;transform:scale(1)}
-.voices__shade{position:absolute;inset:0;background:linear-gradient(to bottom,var(--espresso),rgba(26,21,18,0) 26%,rgba(26,21,18,0) 74%,var(--espresso)),radial-gradient(70% 70% at 50% 55%,rgba(16,12,9,.5),rgba(16,12,9,.82))}
+.voices__shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,21,18,.45),rgba(26,21,18,0) 30%,rgba(26,21,18,0) 70%,rgba(26,21,18,.55)),radial-gradient(70% 70% at 50% 55%,rgba(16,12,9,.5),rgba(16,12,9,.82))}
 .voices__in{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding-block:var(--sy) 64px;text-align:center}
 .voices__in>.label{color:var(--on-dark-3)}
 .quotes{display:grid;align-self:center;justify-items:center}
@@ -369,7 +368,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* =========================================================
    06 · צרו קשר ופוטר
    ========================================================= */
-.contact{position:relative;background:var(--espresso);overflow:clip}
+.contact{position:relative;z-index:5;background:var(--espresso);overflow:clip}
 .contact__in{padding-top:var(--sy)}
 .contact__head{align-items:end}
 .contact__head .h2{grid-column:1/span 8}
@@ -420,8 +419,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .stats{margin-top:64px}
   .contact__head .h2,.contact__head p{grid-column:1/-1}
   .contact__head p{margin-top:32px}
-  .about{--ax:30%}
-  .about__text{width:min(44%,460px)}
+  .about__head{width:min(30vw,300px)}
+  .about__body{width:min(28vw,290px)}
+  .about__portrait{height:78%}
+  .about__arch{height:68%}
   .pslide__txt{width:min(40vw,380px)}
 }
 /* תפריט מובייל */
@@ -467,14 +468,16 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .stat__n{grid-area:n;font-size:68px;align-self:center}
   .stat p{grid-area:p;font-size:15px;max-width:24ch;margin-top:0;align-self:start}
   .studio__text{padding-inline-end:0}
-  /* המעצבת במובייל: הטקסט קודם, אחריו הדמות בתוך הקשת, שנבלעת בחושך */
-  .about{--ax:50%;height:auto;padding-top:calc(var(--sy) * .7);display:grid}
-  .about__text{order:-1;position:static;translate:none;width:auto;padding:0 var(--m) 56px;gap:22px}
-  .about__text .h2{font-size:clamp(40px,11vw,56px)}
+  /* המעצבת במובייל: כותרת, אחריה הדמות שחוצה את השם, ואז הפסקה */
+  .about{height:auto;display:grid;padding-top:calc(var(--sy) * .8)}
+  .about__head{order:-1;position:static;width:auto;padding:0 var(--m) 32px}
+  .about__head .h3{font-size:clamp(38px,10.4vw,52px)}
   .about__stage{position:relative;display:block;height:min(132vw,580px)}
-  .about__portrait{height:100%}
-  .about__arch{--aw:74vw;height:84%}
-  .about__dusk{height:min(64vw,300px)}
+  .about__name{inset:8% 0 auto;font-size:25vw}
+  .about__arch{--aw:72vw;height:78%}
+  .about__portrait{height:94%}
+  .about__body{position:static;width:auto;padding:44px var(--m) var(--sy)}
+  .voices{margin-top:0}
   .work__head .display{font-size:clamp(52px,15vw,96px)}
   .work__head .display>span+span{padding-right:.5em}
   .work__intro p{grid-column:1/-1}
@@ -517,10 +520,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .expand{height:auto}
   .expand__stage{position:relative}
   .expand__frame{clip-path:none}
-  .about__arch,.about__ring,.about__portrait,.about__tag,.about__name{transform:none;opacity:1;clip-path:none}
+  .about__arch,.about__portrait{transform:none;opacity:1;clip-path:none}
+  .paper{margin-top:0}
   .proj__img{clip-path:none}
   .proj__cap{opacity:1;transform:none}
-  .work{clip-path:none}
 }
 </style>
 </head>
@@ -592,12 +595,11 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
         <a class="link" href="#work">לפרויקטים</a>
       </div>
     </div>
+    <div class="veil" aria-hidden="true"></div>
   </div>
 </section>
 
-<div class="light">
-<div class="light__tex" aria-hidden="true"></div>
-<div class="light__pad" aria-hidden="true"></div>
+<div class="light sheet" data-nav="light">
 <!-- ================= 01 · הסטודיו ================= -->
 <section class="studio" id="studio" aria-labelledby="studio-title" data-nav="light">
   <div class="studio__intro guides">
@@ -613,10 +615,13 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   <div class="expand" id="expand">
     <div class="expand__stage">
       <div class="expand__frame" id="expand-frame"><img src="img/kitchen-full.webp" alt="מטבח עם קיר אגוז מחורץ, אי מטרוורטין חום ושלושה פנסי זכוכית ענבר בשקיעה" id="expand-img"></div>
-      <div class="expand__fade" id="expand-fade" aria-hidden="true"></div>
       <div class="expand__cap shadowed" id="expand-cap"><h3 class="h2 en">Villa Olea</h3><span class="label en">Caesarea · 620 m² · 2026</span></div>
+      <div class="veil" aria-hidden="true"></div>
     </div>
   </div>
+</section>
+
+<div class="paper sheet" data-nav="light">
 
   <div class="guides">
     <div class="wrap grid studio__body">
@@ -631,26 +636,29 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
       </div>
     </div>
   </div>
-</section>
 
 <!-- ================= 02 · המעצבת ================= -->
 <section class="about" id="about" aria-labelledby="about-title" data-nav="light">
   <div class="about__stage">
+    <p class="about__name en" id="aname" aria-hidden="true"><span>Noa</span><span>Even</span></p>
     <div class="about__arch" id="arch" aria-hidden="true"></div>
     <figure class="about__portrait" id="portrait"><img src="img/noa-cutout.webp" alt="נועה אבן, מייסדת הסטודיו, מחזיקה דוגמת טרוורטין וגליל פשתן"></figure>
   </div>
-  <div class="about__text">
-    <span class="label">(02) — נועה אבן, מייסדת הסטודיו</span>
-    <h2 class="h2 en" id="about-title"><span class="split">Twenty years of</span><span class="split">listening first.</span></h2>
+  <div class="about__head">
+    <span class="label">(02) — נועה אבן, המייסדת</span>
+    <h2 class="h3 en" id="about-title"><span class="split">Twenty years of</span><span class="split">listening first.</span></h2>
+  </div>
+  <div class="about__body">
     <p class="scrub">נועה למדה אדריכלות בבצלאל ועיצוב פנים במילאנו, ועבדה עשר שנים בסטודיואים באירופה לפני שפתחה את EVEN. היא מגיעה לכל פגישת היכרות בעצמה, ותמיד מתחילה מאותה שאלה: איך נראה אצלכם יום רגיל?</p>
     <a class="link fade" href="#contact">לפגישה עם נועה</a>
   </div>
-  <div class="about__dusk" aria-hidden="true"></div>
 </section>
+</div>
+<div class="veil" aria-hidden="true"></div>
 </div>
 
 <!-- ================= 03 · פרויקטים ================= -->
-<section class="work dark" id="work" aria-labelledby="work-title" data-nav="dark">
+<section class="work dark sheet" id="work" aria-labelledby="work-title" data-nav="dark">
   <div class="work__tex" aria-hidden="true"></div>
   <div class="glow" aria-hidden="true" style="left:-20vw;top:30%" data-lift=".08"></div>
   <div class="glow" aria-hidden="true" style="right:-25vw;top:65%" data-lift="-.06"></div>
@@ -679,7 +687,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   <div class="wrap work__more"><a class="btn btn--light" href="#contact">לכל הפרויקטים</a></div>
 </section>
 
-<div class="band" aria-hidden="true"><div class="band__row en" id="band"><span>Listening</span><i>✦</i><span>Concept</span><i>✦</i><span>Materials</span><i>✦</i><span>The Key</span><i>✦</i><span>Listening</span><i>✦</i><span>Concept</span><i>✦</i><span>Materials</span><i>✦</i><span>The Key</span><i>✦</i></div></div>
+<div class="band" aria-hidden="true"><div class="band__row en" id="band"><span>Listening</span><i><img src="img/materials.webp" alt="" loading="lazy"></i><span>Concept</span><i><img src="img/ps-concept.webp" alt="" loading="lazy"></i><span>Materials</span><i><img src="img/tex-walnut.webp" alt="" loading="lazy"></i><span>The Key</span><i><img src="img/pj-bath.webp" alt="" loading="lazy"></i><span>Listening</span><i><img src="img/materials.webp" alt="" loading="lazy"></i><span>Concept</span><i><img src="img/ps-concept.webp" alt="" loading="lazy"></i><span>Materials</span><i><img src="img/tex-walnut.webp" alt="" loading="lazy"></i><span>The Key</span><i><img src="img/pj-bath.webp" alt="" loading="lazy"></i></div></div>
 
 <!-- ================= 04 · תהליך ================= -->
 <section class="process dark" id="process" aria-labelledby="process-title" data-nav="dark">
@@ -718,12 +726,13 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
           <div class="pslide__txt"><div class="pslide__n"><b class="en">IV.</b><span class="label">לפי היקף</span></div><h3 class="h3 en">The Key</h3><p>פיקוח צמוד, בעלי מקצוע שעובדים איתנו שנים, ומסירה של בית מוכן לגמרי: עד הכרית האחרונה.</p></div>
         </article>
       </div>
+      <div class="veil" aria-hidden="true"></div>
     </div>
   </div>
 </section>
 
 <!-- ================= 05 · המלצות ================= -->
-<section class="voices" id="voices" aria-labelledby="voices-title" data-nav="dark">
+<section class="voices sheet" id="voices" aria-labelledby="voices-title" data-nav="dark">
   <div class="voices__bg" id="vbg" aria-hidden="true">
     <img src="img/pj-library.webp" alt="" class="on">
     <img src="img/pj-penthouse.webp" alt="">
@@ -743,10 +752,11 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
       <button class="en" role="tab" aria-selected="false">03</button>
     </div>
   </div>
+  <div class="veil" aria-hidden="true"></div>
 </section>
 
 <!-- ================= 06 · צרו קשר ================= -->
-<section class="contact dark" id="contact" aria-labelledby="contact-title" data-nav="dark">
+<section class="contact dark sheet" id="contact" aria-labelledby="contact-title" data-nav="dark">
   <div class="contact__in guides">
     <div class="wrap row-top label" style="margin-bottom:64px"><span>(06) — צרו קשר</span><span class="en">Two openings for 2027</span></div>
     <div class="wrap grid contact__head">
@@ -820,8 +830,11 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   const doLines = () => lineEls.forEach(splitLines);
   document.fonts.ready.then(doLines);
 
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.split, .lines, .fade, .proj, .stat').forEach(el => io.observe(el));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' });
+  $$('.split, .lines, .fade, .stat').forEach(el => io.observe(el));
+  /* הפרויקטים נחשפים כבר כשהם נכנסים למסך, ולא אחרי שגללו אליהם */
+  const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); pio.unobserve(e.target); } }), { rootMargin: '0px 0px 10% 0px' });
+  $$('.proj').forEach(el => pio.observe(el));
 
   /* ---------- מונים ---------- */
   const cio = new IntersectionObserver(es => es.forEach(e => {
@@ -939,7 +952,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   const expand = $('#expand'), eFrame = $('#expand-frame'), eImg = $('#expand-img'), eCap = $('#expand-cap');
 
   /* ---------- 02 ---------- */
-  const about = $('#about'), arch = $('#arch'), portrait = $('#portrait'), eFade = $('#expand-fade');
+  const about = $('#about'), arch = $('#arch'), portrait = $('#portrait'), aname = $('#aname');
   let lastY = scrollY, vel = 0;
 
   /* ---------- 03 ---------- */
@@ -951,10 +964,22 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   const sizeProcess = () => {
     if (mobile()) { ppin.style.height = ''; return; }
     const dist = ptrack.scrollWidth - innerWidth;
-    ppin.style.height = (innerHeight + dist) + 'px';
+    ppin.style.height = (innerHeight * 2 + dist) + 'px';   // עוד מסך אחד בסוף: ההמלצות עולות מעל
     ppin.dataset.dist = dist;
   };
   sizeProcess();
+
+  /* ---------- גיליונות ---------- */
+  const light = $('.light'), voicesEl = $('#voices');
+  const covers = [['.film__stage', '.light'], ['.expand__stage', '.paper'], ['.light', '#work'], ['.process__stage', '#voices', 1], ['#voices', '#contact']]
+    .map(([u, sh, desk]) => ({ u: $(u), s: $(sh), v: $(u + ' > .veil'), desk }));
+  /* הפרק נעצר כשהתחתית שלו מגיעה לתחתית המסך, והבא עולה מעליו */
+  const setSticky = () => {
+    light.style.top = Math.min(0, vh() - light.offsetHeight) + 'px';
+    voicesEl.style.top = Math.min(0, vh() - voicesEl.offsetHeight) + 'px';
+  };
+  setSticky();
+  new ResizeObserver(setSticky).observe(light);
 
   const fword = $('#fword');
   const sections = $$('[data-nav]');
@@ -964,7 +989,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     const H = vh(), W = innerWidth, y = scrollY;
     /* --- סרט --- */
     const r = film.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - H));
+    const p = clamp(-r.top / (r.height - 2 * H));   // המסך האחרון של הסרט שמור לגיליון שעולה מעליו
     const fp = clamp((p - HOLD_IN) / (1 - HOLD_IN - HOLD_OUT));
     if (N) {
       target = fp * (N - 1);
@@ -997,6 +1022,15 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     if (y < navY - 4 || inFilm) nav.classList.remove('hide');
     navY = y;
 
+    /* --- גיליונות: הפרק שמתחת נסוג ומחשיך --- */
+    covers.forEach(c => {
+      if (c.desk && mobile()) { c.v.style.opacity = 0; c.u.style.transform = ''; c.u.style.visibility = ''; return; }
+      const k = clamp((H - c.s.getBoundingClientRect().top) / H);
+      c.v.style.opacity = (k * .62).toFixed(3);
+      c.u.style.transform = k > 0 && !reduce && !mobile() ? 'scale(' + (1 - .05 * k).toFixed(4) + ')' : '';
+      c.u.style.visibility = k > .995 ? 'hidden' : '';
+    });
+
     vel = vel * .9 + (y - lastY) * .1; lastY = y;
     if (reduce) return;
 
@@ -1019,13 +1053,12 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
       pl.firstElementChild.style.transform = 'scale(' + (1.4 - .4 * v) + ')';
     });
     const er = expand.getBoundingClientRect();
-    const ep = clamp(-er.top / (er.height - H));
-    const ev = ease(clamp(ep / .55));
+    const ep = clamp(-er.top / (er.height - 2 * H));
+    const ev = ease(clamp(ep / .6));
     const ix = 30 * (1 - ev), iy = 22 * (1 - ev);
     eFrame.style.clipPath = 'inset(' + iy + '% ' + ix + '% ' + iy + '% ' + ix + '% round ' + (4 * (1 - ev)) + 'px)';
     eImg.style.transform = 'scale(' + (1.3 - .3 * ev) + ')';
-    eCap.style.opacity = clamp((ep - .5) / .12) * (1 - clamp((ep - .76) / .1));
-    eFade.style.opacity = clamp((ep - .72) / .28);   // התמונה נבלעת ברקע הבהיר של האזור הבא
+    eCap.style.opacity = clamp((ep - .55) / .15);
 
     /* --- 02: הקשת גדלה מנקודה, אחריה הטבעת, הדמות, השם והתווית --- */
     const ab = about.getBoundingClientRect();
@@ -1043,6 +1076,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     arch.style.clipPath = 'inset(' + top + 'px ' + side + 'px ' + bot + 'px ' + side + 'px round ' + rTop + 'px ' + rTop + 'px ' + rBot + 'px ' + rBot + 'px)';
     const pv = ease(clamp((ap - .04) / .34));
     portrait.style.opacity = pv; portrait.style.transform = 'translateY(' + (1 - pv) * 14 + '%)';
+    aname.style.transform = 'translate3d(' + ((.5 - ap) * 8).toFixed(2) + 'vw,0,0)';   // השם זז לאט מאחורי הדמות
 
     /* --- 03: הרקע הכהה "עולה" ומתרחב, פרלקס בגלריה --- */
     pars.forEach(img => {
@@ -1059,7 +1093,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     /* --- 04: מסלול אופקי שזז ימינה, מילה ענקית שחוצה את התמונה --- */
     if (!mobile()) {
       const pr = ppin.getBoundingClientRect(), dist = +ppin.dataset.dist || 0;
-      const pp = clamp(-pr.top / (pr.height - H));
+      const pp = clamp(-pr.top / (pr.height - 2 * H));
       ptrack.style.transform = 'translate3d(' + (pp * dist) + 'px,0,0)';
       let act = -1;
       pslides.forEach((s, i) => {
@@ -1099,8 +1133,9 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     requestAnimationFrame(loop);
   }
   if (lenis) lenis.on('scroll', onScroll); else addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { doLines(); sizeProcess(); onScroll(); });
-  document.fonts.ready.then(() => setTimeout(() => { sizeProcess(); onScroll(); }, 80));
+  addEventListener('resize', () => { doLines(); sizeProcess(); setSticky(); onScroll(); });
+  document.fonts.ready.then(() => setTimeout(() => { sizeProcess(); setSticky(); onScroll(); }, 80));
+  addEventListener('load', () => { sizeProcess(); setSticky(); onScroll(); });
   onScroll();
   requestAnimationFrame(loop);
 
