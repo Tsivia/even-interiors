@@ -197,14 +197,13 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .finale__cta .link{color:var(--on-dark)}
 
 /* =========================================================
-   גיליונות: כל פרק מונח על הקודם בפינות מעוגלות, כמו דוגמאות חומר על שולחן.
-   הפרק שמתחת נשאר במקומו, נסוג מעט ומחשיך. קצוות נקיים, בלי ערפל ובלי פסים.
+   פינות מעוגלות: כל פרק מתחיל בפינות עליונות עגולות שחופפות מעט את הקודם.
+   הגלילה רגילה. רק במקום אחד, בסוף הסרט, הסטודיו עולה ממש מעליו.
    ========================================================= */
-.sheet{position:relative;border-radius:var(--r) var(--r) 0 0;box-shadow:0 -20px 60px rgba(16,12,9,.16)}
+.sheet{position:relative;margin-top:calc(-1 * var(--r));border-radius:var(--r) var(--r) 0 0}
 .veil{position:absolute;inset:0;z-index:30;pointer-events:none;background:#0E0B09;opacity:0}
-.light{position:sticky;top:0;z-index:2;margin-top:-100vh;background:var(--bone);isolation:isolate;transform-origin:50% calc(100% - 50vh)}
-.light>.veil{inset:auto 0 0;height:125vh}
-.paper{z-index:2;margin-top:-100vh;background:var(--bone);isolation:isolate}
+.light{z-index:2;margin-top:-100vh;background:var(--bone);isolation:isolate}
+.paper{z-index:2;background:var(--bone);isolation:isolate}
 .light::before,.paper::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:url("img/tex-plaster.webp") 0 0/720px;mix-blend-mode:multiply;opacity:.5}
 
 /* =========================================================
@@ -223,7 +222,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .pill{display:inline-block;vertical-align:-.04em;height:.78em;width:0;border-radius:999px;overflow:hidden;margin-inline:.08em;position:relative}
 .pill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.4)}
 
-.expand{position:relative;height:320vh}
+.expand{position:relative;height:220vh}
 .expand__stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
 .expand__frame{position:relative;width:100%;height:100%;overflow:hidden;clip-path:inset(22% 30% 22% 30% round 4px);will-change:clip-path}
 .expand__frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.3);will-change:transform}
@@ -342,7 +341,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* =========================================================
    05 · המלצות
    ========================================================= */
-.voices{position:sticky;top:0;z-index:4;margin-top:-100vh;transform-origin:50% calc(100% - 50vh);height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--on-dark);background:var(--espresso)}
+.voices{position:relative;z-index:4;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--on-dark);background:var(--espresso)}
 .voices__bg{position:absolute;inset:0}
 .voices__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity 1.6s var(--ease),transform 9s linear}
 .voices__bg img.on{opacity:1;transform:scale(1)}
@@ -477,7 +476,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .about__arch{--aw:72vw;height:78%}
   .about__portrait{height:94%}
   .about__body{position:static;width:auto;padding:44px var(--m) var(--sy)}
-  .voices{margin-top:0}
   .work__head .display{font-size:clamp(52px,15vw,96px)}
   .work__head .display>span+span{padding-right:.5em}
   .work__intro p{grid-column:1/-1}
@@ -521,7 +519,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .expand__stage{position:relative}
   .expand__frame{clip-path:none}
   .about__arch,.about__portrait{transform:none;opacity:1;clip-path:none}
-  .paper{margin-top:0}
   .proj__img{clip-path:none}
   .proj__cap{opacity:1;transform:none}
 }
@@ -616,7 +613,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     <div class="expand__stage">
       <div class="expand__frame" id="expand-frame"><img src="img/kitchen-full.webp" alt="מטבח עם קיר אגוז מחורץ, אי מטרוורטין חום ושלושה פנסי זכוכית ענבר בשקיעה" id="expand-img"></div>
       <div class="expand__cap shadowed" id="expand-cap"><h3 class="h2 en">Villa Olea</h3><span class="label en">Caesarea · 620 m² · 2026</span></div>
-      <div class="veil" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -654,7 +650,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   </div>
 </section>
 </div>
-<div class="veil" aria-hidden="true"></div>
 </div>
 
 <!-- ================= 03 · פרויקטים ================= -->
@@ -726,7 +721,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
           <div class="pslide__txt"><div class="pslide__n"><b class="en">IV.</b><span class="label">לפי היקף</span></div><h3 class="h3 en">The Key</h3><p>פיקוח צמוד, בעלי מקצוע שעובדים איתנו שנים, ומסירה של בית מוכן לגמרי: עד הכרית האחרונה.</p></div>
         </article>
       </div>
-      <div class="veil" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -752,7 +746,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
       <button class="en" role="tab" aria-selected="false">03</button>
     </div>
   </div>
-  <div class="veil" aria-hidden="true"></div>
 </section>
 
 <!-- ================= 06 · צרו קשר ================= -->
@@ -964,22 +957,13 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   const sizeProcess = () => {
     if (mobile()) { ppin.style.height = ''; return; }
     const dist = ptrack.scrollWidth - innerWidth;
-    ppin.style.height = (innerHeight * 2 + dist) + 'px';   // עוד מסך אחד בסוף: ההמלצות עולות מעל
+    ppin.style.height = (innerHeight + dist) + 'px';
     ppin.dataset.dist = dist;
   };
   sizeProcess();
 
-  /* ---------- גיליונות ---------- */
-  const light = $('.light'), voicesEl = $('#voices');
-  const covers = [['.film__stage', '.light'], ['.expand__stage', '.paper'], ['.light', '#work'], ['.process__stage', '#voices', 1], ['#voices', '#contact']]
-    .map(([u, sh, desk]) => ({ u: $(u), s: $(sh), v: $(u + ' > .veil'), desk }));
-  /* הפרק נעצר כשהתחתית שלו מגיעה לתחתית המסך, והבא עולה מעליו */
-  const setSticky = () => {
-    light.style.top = Math.min(0, vh() - light.offsetHeight) + 'px';
-    voicesEl.style.top = Math.min(0, vh() - voicesEl.offsetHeight) + 'px';
-  };
-  setSticky();
-  new ResizeObserver(setSticky).observe(light);
+  /* ---------- סוף הסרט: הסטודיו עולה מעליו, והסרט נסוג ומחשיך ---------- */
+  const light = $('.light'), fStage = $('.film__stage'), fVeil = $('.film__stage > .veil');
 
   const fword = $('#fword');
   const sections = $$('[data-nav]');
@@ -1022,14 +1006,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     if (y < navY - 4 || inFilm) nav.classList.remove('hide');
     navY = y;
 
-    /* --- גיליונות: הפרק שמתחת נסוג ומחשיך --- */
-    covers.forEach(c => {
-      if (c.desk && mobile()) { c.v.style.opacity = 0; c.u.style.transform = ''; c.u.style.visibility = ''; return; }
-      const k = clamp((H - c.s.getBoundingClientRect().top) / H);
-      c.v.style.opacity = (k * .62).toFixed(3);
-      c.u.style.transform = k > 0 && !reduce && !mobile() ? 'scale(' + (1 - .05 * k).toFixed(4) + ')' : '';
-      c.u.style.visibility = k > .995 ? 'hidden' : '';
-    });
+    /* --- סוף הסרט --- */
+    const k = clamp((H - light.getBoundingClientRect().top) / H);
+    fVeil.style.opacity = (k * .62).toFixed(3);
+    fStage.style.transform = k > 0 && !reduce && !mobile() ? 'scale(' + (1 - .05 * k).toFixed(4) + ')' : '';
 
     vel = vel * .9 + (y - lastY) * .1; lastY = y;
     if (reduce) return;
@@ -1053,7 +1033,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
       pl.firstElementChild.style.transform = 'scale(' + (1.4 - .4 * v) + ')';
     });
     const er = expand.getBoundingClientRect();
-    const ep = clamp(-er.top / (er.height - 2 * H));
+    const ep = clamp(-er.top / (er.height - H));
     const ev = ease(clamp(ep / .6));
     const ix = 30 * (1 - ev), iy = 22 * (1 - ev);
     eFrame.style.clipPath = 'inset(' + iy + '% ' + ix + '% ' + iy + '% ' + ix + '% round ' + (4 * (1 - ev)) + 'px)';
@@ -1093,7 +1073,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     /* --- 04: מסלול אופקי שזז ימינה, מילה ענקית שחוצה את התמונה --- */
     if (!mobile()) {
       const pr = ppin.getBoundingClientRect(), dist = +ppin.dataset.dist || 0;
-      const pp = clamp(-pr.top / (pr.height - 2 * H));
+      const pp = clamp(-pr.top / (pr.height - H));
       ptrack.style.transform = 'translate3d(' + (pp * dist) + 'px,0,0)';
       let act = -1;
       pslides.forEach((s, i) => {
@@ -1133,9 +1113,9 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
     requestAnimationFrame(loop);
   }
   if (lenis) lenis.on('scroll', onScroll); else addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { doLines(); sizeProcess(); setSticky(); onScroll(); });
-  document.fonts.ready.then(() => setTimeout(() => { sizeProcess(); setSticky(); onScroll(); }, 80));
-  addEventListener('load', () => { sizeProcess(); setSticky(); onScroll(); });
+  addEventListener('resize', () => { doLines(); sizeProcess(); onScroll(); });
+  document.fonts.ready.then(() => setTimeout(() => { sizeProcess(); onScroll(); }, 80));
+  addEventListener('load', () => { sizeProcess(); onScroll(); });
   onScroll();
   requestAnimationFrame(loop);
 
